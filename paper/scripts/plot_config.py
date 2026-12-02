@@ -59,6 +59,8 @@ LANGUAGE_SPEAKERS = {
     "nld": 25_000_000,
     "est": 1_100_000,
     "jpn": 123_000_000,
+    "swe": 10_000_000,
+    "pan": 125_000_000,
 }
 
 HUMAN_VERIFIED_LANGUAGES = {
@@ -94,6 +96,8 @@ LANGUAGE_COLORS = {
     "nld": "#F4A261",
     "est": "#6A4C93",
     "jpn": "#E63946",
+    "swe": "#006AA7",
+    "pan": "#E07A5F",
 }
 
 FAMILY_ORDER = {
@@ -121,6 +125,7 @@ FAMILY_COLORS = {
     "OLMo 3": "#8A1C7C",
     "Granite": "#5E6472",
     "Gemma 3": "#2A9D8F",
+    "Gemma 4": "#1B7F79",
     "EuroLLM": "#118AB2",
     "Apertus": "#6A994E",
     "Phi 4": "#F43F5E",
