@@ -36,6 +36,8 @@ LANGUAGE_LABELS = {
     "nld": "Dutch",
     "est": "Estonian",
     "jpn": "Japanese",
+    "swe": "Swedish",
+    "pan": "Punjabi",
 }
 
 LANGUAGE_SPEAKERS = {
@@ -100,13 +102,14 @@ FAMILY_ORDER = {
     "Qwen3.5": 2,
     "Qwen": 3,
     "Gemma 3": 4,
-    "OLMo 2": 5,
-    "OLMo 3": 6,
-    "Granite": 7,
-    "EuroLLM": 8,
-    "Apertus": 9,
-    "Phi 4": 10,
-    "OpenAI": 11,
+    "Gemma 4": 5,
+    "OLMo 2": 6,
+    "OLMo 3": 7,
+    "Granite": 8,
+    "EuroLLM": 9,
+    "Apertus": 10,
+    "Phi 4": 11,
+    "OpenAI": 12,
 }
 
 FAMILY_COLORS = {
@@ -149,6 +152,8 @@ LANGUAGE_ORDER = {
     "nob": 16,
     "est": 17,
     "isl": 18,
+    "swe": 19,
+    "pan": 20,
 }
 
 PLOT_STYLE = {
@@ -212,6 +217,8 @@ def model_family(raw_model: str) -> str:
         return "EuroLLM"
     if "gemma-3" in lower:
         return "Gemma 3"
+    if "gemma-4" in lower:
+        return "Gemma 4"
     if "apertus" in lower:
         return "Apertus"
     if "phi-4" in lower:

@@ -58,6 +58,8 @@ MODEL_CATALOG = {
     "gemma-3-4b-it": ModelInfo("Gemma 3", 4, 262_144),
     "gemma-3-12b-it": ModelInfo("Gemma 3", 12, 262_144),
     "gemma-3-27b-it": ModelInfo("Gemma 3", 27, 262_144),
+    "gemma-4-12b-it": ModelInfo("Gemma 4", 12, 262_144),
+    "gemma-4-31b-it": ModelInfo("Gemma 4", 31, 262_144),
     "apertus-8b-instruct-2509": ModelInfo("Apertus", 8, 131_072),
     "apertus-70b-instruct-2509": ModelInfo("Apertus", 70, 131_072),
     "eurollm-1.7b-instruct": ModelInfo("EuroLLM", 1.7, 128_000),
