@@ -36,6 +36,8 @@ LANGUAGE_LABELS = {
     "nld": "Dutch",
     "est": "Estonian",
     "jpn": "Japanese",
+    "swe": "Swedish",
+    "pan": "Punjabi",
 }
 
 LANGUAGE_SPEAKERS = {
@@ -57,6 +59,8 @@ LANGUAGE_SPEAKERS = {
     "nld": 25_000_000,
     "est": 1_100_000,
     "jpn": 123_000_000,
+    "swe": 10_000_000,
+    "pan": 125_000_000,
 }
 
 HUMAN_VERIFIED_LANGUAGES = {
@@ -92,6 +96,8 @@ LANGUAGE_COLORS = {
     "nld": "#F4A261",
     "est": "#6A4C93",
     "jpn": "#E63946",
+    "swe": "#006AA7",
+    "pan": "#E07A5F",
 }
 
 FAMILY_ORDER = {
@@ -100,13 +106,14 @@ FAMILY_ORDER = {
     "Qwen3.5": 2,
     "Qwen": 3,
     "Gemma 3": 4,
-    "OLMo 2": 5,
-    "OLMo 3": 6,
-    "Granite": 7,
-    "EuroLLM": 8,
-    "Apertus": 9,
-    "Phi 4": 10,
-    "OpenAI": 11,
+    "Gemma 4": 5,
+    "OLMo 2": 6,
+    "OLMo 3": 7,
+    "Granite": 8,
+    "EuroLLM": 9,
+    "Apertus": 10,
+    "Phi 4": 11,
+    "OpenAI": 12,
 }
 
 FAMILY_COLORS = {
@@ -118,6 +125,7 @@ FAMILY_COLORS = {
     "OLMo 3": "#8A1C7C",
     "Granite": "#5E6472",
     "Gemma 3": "#2A9D8F",
+    "Gemma 4": "#1B7F79",
     "EuroLLM": "#118AB2",
     "Apertus": "#6A994E",
     "Phi 4": "#F43F5E",
@@ -149,6 +157,8 @@ LANGUAGE_ORDER = {
     "nob": 16,
     "est": 17,
     "isl": 18,
+    "swe": 19,
+    "pan": 20,
 }
 
 PLOT_STYLE = {
@@ -212,6 +222,8 @@ def model_family(raw_model: str) -> str:
         return "EuroLLM"
     if "gemma-3" in lower:
         return "Gemma 3"
+    if "gemma-4" in lower:
+        return "Gemma 4"
     if "apertus" in lower:
         return "Apertus"
     if "phi-4" in lower:
@@ -270,7 +282,8 @@ def language_order(
     languages = set(languages) - EXCLUDED_FIGURE_LANGUAGES
     if requested:
         return [
-            language for language in requested
+            language
+            for language in requested
             if language not in EXCLUDED_FIGURE_LANGUAGES and (language in languages or not languages)
         ]
 

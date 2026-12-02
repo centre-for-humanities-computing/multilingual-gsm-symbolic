@@ -17,7 +17,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from plot_config import LANGUAGE_COLORS, LANGUAGE_LABELS, figure_rows, language_order
+from plot_config import LANGUAGE_COLORS, figure_rows, language_order
 from scipy.stats import gaussian_kde
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -134,7 +134,6 @@ def plot_distribution(tables: dict, out: Path) -> None:
     fig.savefig(out, bbox_inches="tight")
     plt.close(fig)
     print(f"Saved {out}")
-
 
 
 # ── Figure 4: speakers (log) vs synthetic accuracy ───────────────────────────

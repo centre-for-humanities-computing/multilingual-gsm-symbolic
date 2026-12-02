@@ -119,7 +119,12 @@ def test_number_coverage_grid_retains_supported_metric_language() -> None:
     models, languages, rates, samples = number_coverage_grid(
         [
             {"model": "provider/model-1B", "language": "eng", "all_prompt_numbers_present": True},
-            {"model": "provider/model-1B", "language": "eng", "all_prompt_numbers_present": True, "prompt_number_count": 0},
+            {
+                "model": "provider/model-1B",
+                "language": "eng",
+                "all_prompt_numbers_present": True,
+                "prompt_number_count": 0,
+            },
             {"model": "provider/model-1B", "language": "eng_metric", "all_prompt_numbers_present": False},
             {"model": "provider/model-1B", "language": "invalid_suffix", "all_prompt_numbers_present": False},
         ]
@@ -129,12 +134,15 @@ def test_number_coverage_grid_retains_supported_metric_language() -> None:
     assert languages == ["eng", "eng_metric"]
     assert rates.tolist() == [[1.0, 0.0]]
     assert samples.tolist() == [[1, 1]]
-    assert summarize_group(
-        [
-            {"all_prompt_numbers_present": True, "prompt_number_count": 0},
-            {"all_prompt_numbers_present": False, "prompt_number_count": 1},
-        ]
-    )["all_prompt_numbers_present_rate"] == 0
+    assert (
+        summarize_group(
+            [
+                {"all_prompt_numbers_present": True, "prompt_number_count": 0},
+                {"all_prompt_numbers_present": False, "prompt_number_count": 1},
+            ]
+        )["all_prompt_numbers_present_rate"]
+        == 0
+    )
 
 
 def test_number_coverage_counts() -> None:
@@ -384,7 +392,9 @@ def test_qwen_compute_budget_plot_assigns_each_family_its_own_color(tmp_path, mo
         for index, params_b in enumerate(sizes):
             for reasoning, gaps in gaps_by_reasoning.items():
                 gap = gaps[index]
-                model = f"qwen{family.replace('.', '')}-{params_b:g}b" + ("" if reasoning == "on" else " (reasoning off)")
+                model = f"qwen{family.replace('.', '')}-{params_b:g}b" + (
+                    "" if reasoning == "on" else " (reasoning off)"
+                )
                 for language, accuracy in [("eng", 0.9), ("dan", 0.9 * (1 - gap))]:
                     rows.append(
                         {
@@ -396,9 +406,7 @@ def test_qwen_compute_budget_plot_assigns_each_family_its_own_color(tmp_path, mo
                             "language": language,
                             "split": "synthetic",
                             "accuracy": accuracy,
-                            "avg_total_tokens": (params_b
-                            + seconds_offset
-                            + (0.2 if reasoning == "on" else 0.0)) * 100,
+                            "avg_total_tokens": (params_b + seconds_offset + (0.2 if reasoning == "on" else 0.0)) * 100,
                         }
                     )
 

@@ -58,6 +58,8 @@ MODEL_CATALOG = {
     "gemma-3-4b-it": ModelInfo("Gemma 3", 4, 262_144),
     "gemma-3-12b-it": ModelInfo("Gemma 3", 12, 262_144),
     "gemma-3-27b-it": ModelInfo("Gemma 3", 27, 262_144),
+    "gemma-4-12b-it": ModelInfo("Gemma 4", 12, 262_144),
+    "gemma-4-31b-it": ModelInfo("Gemma 4", 31, 262_144),
     "apertus-8b-instruct-2509": ModelInfo("Apertus", 8, 131_072),
     "apertus-70b-instruct-2509": ModelInfo("Apertus", 70, 131_072),
     "eurollm-1.7b-instruct": ModelInfo("EuroLLM", 1.7, 128_000),
@@ -130,7 +132,6 @@ def discover_logs(inputs: list[Path]) -> list[Path]:
         elif path.suffix == ".eval" and path.stat().st_size >= 1_000:
             logs.add(path)
     return sorted(logs)
-
 
 
 def _read_log_header(path: Path) -> tuple[Path, Any | None, str | None]:

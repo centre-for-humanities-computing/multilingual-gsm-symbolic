@@ -12,11 +12,16 @@ os.environ["SDU_API_KEY"] = getpass.getpass("SDU API key: ")
 os.environ["HF_HUB_DISABLE_SYMLINKS_WARNING"] = "1"
 args = [
     script,
-    "--eval-dir", str(results_dir / "logs"),
-    "--output-dir", str(results_dir),
-    "--max-connections", "4",
-    "--max-tasks", "4",
-    "--timeout", "180",
+    "--eval-dir",
+    str(results_dir / "logs"),
+    "--output-dir",
+    str(results_dir),
+    "--max-connections",
+    "4",
+    "--max-tasks",
+    "4",
+    "--timeout",
+    "180",
 ]
 summary = results_dir / "summary.csv"
 last_pending = None
