@@ -1,5 +1,4 @@
 import csv
-import inspect_ai
 import json
 import zipfile
 from collections import Counter
@@ -45,4 +44,6 @@ totals = Counter()
 for item in results.values():
     totals.update({"count": item["count"], "scored": item["scored"], "correct": item["correct"]})
 print(dict(totals))
-print("complete_logs", sum(item["status"] == "success" and item["count"] == item["scored"] for item in results.values()))
+print(
+    "complete_logs", sum(item["status"] == "success" and item["count"] == item["scored"] for item in results.values())
+)

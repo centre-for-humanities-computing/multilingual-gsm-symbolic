@@ -630,6 +630,7 @@ def main() -> None:
         out_root=output_root,
     )
     import gc
+
     gc.collect()
 
     for model_index, model in enumerate(models):

@@ -26,9 +26,7 @@ def test_task_fingerprint_uses_data_prompt_model_and_reasoning(monkeypatch):
     assert base != ucloudeval.task_fingerprint(
         task, ucloudeval.ModelRun("Qwen/Qwen3-4B", reasoning="off"), "revision-a"
     )
-    assert base != ucloudeval.task_fingerprint(
-        task, ucloudeval.ModelRun("Qwen/Qwen3-8B", reasoning="on"), "revision-a"
-    )
+    assert base != ucloudeval.task_fingerprint(task, ucloudeval.ModelRun("Qwen/Qwen3-8B", reasoning="on"), "revision-a")
 
 
 def test_task_fingerprint_changes_with_parquet(monkeypatch):
@@ -45,9 +43,7 @@ def test_task_fingerprint_ignores_model_provider_prefix(monkeypatch):
     task = ucloudeval.Task("original_eng", "eng", "test_original", "prompt")
     assert ucloudeval.task_fingerprint(
         task, ucloudeval.ModelRun("vllm/Qwen/Qwen3-4B", reasoning="on"), "main"
-    ) == ucloudeval.task_fingerprint(
-        task, ucloudeval.ModelRun("openai/Qwen/Qwen3-4B", reasoning="on"), "main"
-    )
+    ) == ucloudeval.task_fingerprint(task, ucloudeval.ModelRun("openai/Qwen/Qwen3-4B", reasoning="on"), "main")
 
 
 def test_inspect_command_uses_stock_eval_set_identity():
